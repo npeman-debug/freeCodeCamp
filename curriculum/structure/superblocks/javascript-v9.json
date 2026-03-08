@@ -300,6 +300,7 @@
           "comingSoon": true,
           "blocks": [
             "lecture-working-with-common-data-structures-js",
+            "workshop-linked-list-js",
             "quiz-data-structures-js"
           ]
         },
