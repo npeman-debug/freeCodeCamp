@@ -67,13 +67,14 @@ export enum SuperBlocks {
   CssAnimations = 'css-animations',
   LearnPythonForBeginners = 'learn-python-for-beginners',
   IntroductionToAlgorithmsAndDataStructures = 'introduction-to-algorithms-and-data-structures',
+  LearnPromptingFundamentals = 'learn-prompting-fundamentals',
+  LearnOOPWithPython = 'learn-oop-with-python',
   IntroductionToBash = 'introduction-to-bash',
   IntroductionToSQLAndPostgreSQL = 'introduction-to-sql-and-postgresql',
   LearnBashScripting = 'learn-bash-scripting',
   LearnSQLAndBash = 'learn-sql-and-bash',
   IntroductionToNano = 'introduction-to-nano',
-  IntroductionToGitAndGithub = 'introduction-to-git-and-github',
-  LearnPromptingFundamentals = 'learn-prompting-fundamentals'
+  IntroductionToGitAndGithub = 'introduction-to-git-and-github'
 }
 
 export const languageSuperBlocks = [
@@ -226,6 +227,7 @@ export const superBlockStages: StageMap = {
     SuperBlocks.CssAnimations,
     SuperBlocks.LearnPythonForBeginners,
     SuperBlocks.IntroductionToAlgorithmsAndDataStructures,
+    SuperBlocks.LearnOOPWithPython,
     SuperBlocks.IntroductionToBash,
     SuperBlocks.IntroductionToSQLAndPostgreSQL,
     SuperBlocks.LearnBashScripting,
