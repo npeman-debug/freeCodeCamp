@@ -7,11 +7,13 @@ import SoundSettings from './sound';
 import KeyboardShortcutsSettings from './keyboard-shortcuts';
 import ScrollbarWidthSettings from './scrollbar-width';
 import SectionHeader from './section-header';
+import SocratesSettings from './socrates';
 
 type MiscSettingsProps = {
   keyboardShortcuts: boolean;
   sound: boolean;
   editorLayout: boolean | null;
+  socrates: boolean;
   toggleKeyboardShortcuts: (keyboardShortcuts: boolean) => void;
   toggleSoundMode: (sound: boolean) => void;
   resetEditorLayout: () => void;
@@ -23,7 +25,8 @@ const MiscSettings = ({
   editorLayout,
   resetEditorLayout,
   toggleKeyboardShortcuts,
-  toggleSoundMode
+  toggleSoundMode,
+  socrates
 }: MiscSettingsProps) => {
   const { t } = useTranslation();
 
@@ -31,6 +34,7 @@ const MiscSettings = ({
     <div className='account-settings'>
       <SectionHeader>{t('settings.headings.account')}</SectionHeader>
       <FullWidthRow>
+        <SocratesSettings socrates={socrates} />
         <SoundSettings sound={sound} toggleSoundMode={toggleSoundMode} />
         <KeyboardShortcutsSettings
           keyboardShortcuts={keyboardShortcuts}
