@@ -272,6 +272,53 @@ export const embedFilesInHtml = async function (challengeFiles) {
 
   const embedStylesAndScript = contentDocument => {
     const documentElement = contentDocument.documentElement;
+    const wrapDeferredScript = (scriptCode, source) => {
+      const serializedCode = JSON.stringify(scriptCode);
+      return `
+(() => {
+  const __fccCode = ${serializedCode};
+  const __fccRun = () => (0, eval)(__fccCode);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __fccRun, { once: true });
+    return;
+  }
+
+  __fccRun();
+})();
+//# sourceURL=${source}
+`;
+    };
+
+    const embedScript = (script, source, contents) => {
+      const code = contents ?? '';
+
+      // Keep the script in-place, but use a blob URL so defer behaves like an
+      // external script rather than being ignored by inline script execution.
+      if (script.hasAttribute('defer')) {
+        const deferredCode = wrapDeferredScript(code, source);
+        const scriptBlob = new Blob([deferredCode], {
+          type: 'text/javascript'
+        });
+        const blobURL = URL.createObjectURL(scriptBlob);
+
+        script.innerHTML = '';
+        script.src = blobURL;
+        script.setAttribute('data-src', source);
+
+        if (typeof URL.revokeObjectURL === 'function') {
+          const revokeURL = () => URL.revokeObjectURL(blobURL);
+          script.addEventListener('load', revokeURL, { once: true });
+          script.addEventListener('error', revokeURL, { once: true });
+        }
+        return;
+      }
+
+      script.innerHTML = code;
+      script.removeAttribute('src');
+      script.setAttribute('data-src', source);
+    };
+
     const link =
       documentElement.querySelector('link[href="styles.css"]') ??
       documentElement.querySelector('link[href="./styles.css"]');
@@ -310,27 +357,19 @@ export const embedFilesInHtml = async function (challengeFiles) {
       link.dataset.href = 'styles.css';
     }
     if (script) {
-      script.innerHTML = scriptJs?.contents;
-      script.removeAttribute('src');
-      script.setAttribute('data-src', 'script.js');
+      embedScript(script, 'script.js', scriptJs?.contents);
     }
     if (tsScript) {
-      tsScript.innerHTML = indexTs?.contents;
-      tsScript.removeAttribute('src');
-      tsScript.setAttribute('data-src', 'index.ts');
+      embedScript(tsScript, 'index.ts', indexTs?.contents);
     }
     if (jsxScript) {
-      jsxScript.innerHTML = indexJsx?.contents;
-      jsxScript.removeAttribute('src');
+      embedScript(jsxScript, 'index.jsx', indexJsx?.contents);
       jsxScript.removeAttribute('type');
-      jsxScript.setAttribute('data-src', 'index.jsx');
       jsxScript.setAttribute('data-type', 'text/babel');
     }
     if (tsxScript) {
-      tsxScript.innerHTML = indexTsx?.contents;
-      tsxScript.removeAttribute('src');
+      embedScript(tsxScript, 'index.tsx', indexTsx?.contents);
       tsxScript.removeAttribute('type');
-      tsxScript.setAttribute('data-src', 'index.tsx');
       tsxScript.setAttribute('data-type', 'text/babel');
     }
     return documentElement.innerHTML;
