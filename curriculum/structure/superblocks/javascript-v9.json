@@ -322,7 +322,8 @@
           "blocks": [
             "lecture-understanding-graphs-and-trees-js",
             "lab-adjacency-list-to-matrix-converter-js",
-            "lab-n-queens-problem-js"
+            "lab-n-queens-problem-js",
+            "review-graphs-and-trees-js"
           ]
         },
         {
