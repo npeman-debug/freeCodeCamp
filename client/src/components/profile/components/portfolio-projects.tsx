@@ -3,27 +3,38 @@ import { useTranslation } from 'react-i18next';
 import { Spacer } from '@freecodecamp/ui';
 import type { PortfolioProjectData } from '../../../redux/prop-types';
 import './portfolio-projects.css';
-import { FullWidthRow } from '../../helpers';
 
 interface PortfolioProjectsProps {
   portfolioProjects: PortfolioProjectData[];
+  onEditProject?: (id: string) => void;
 }
 
 export const PortfolioProjects = ({
-  portfolioProjects
+  portfolioProjects,
+  onEditProject
 }: PortfolioProjectsProps): JSX.Element | null => {
   const { t } = useTranslation();
   if (!portfolioProjects.length) {
     return null;
   }
   return (
-    <FullWidthRow>
-      <section className='card'>
-        <h2>{t('profile.projects')}</h2>
-        <Spacer size='s' />
-        {portfolioProjects.map(
-          ({ title, url, image, description, id }, index) => (
-            <React.Fragment key={id}>
+    <>
+      <Spacer size='s' />
+      {portfolioProjects.map(
+        ({ title, url, image, description, id }, index) => (
+          <React.Fragment key={id}>
+            <div className='portfolio-item-shell'>
+              {onEditProject && (
+                <div className='profile-item-action-row profile-item-action-row--top-right'>
+                  <button
+                    className='profile-item-edit-action'
+                    onClick={() => onEditProject(id)}
+                    type='button'
+                  >
+                    {t('buttons.edit')}
+                  </button>
+                </div>
+              )}
               <a
                 href={url}
                 rel='nofollow noopener noreferrer'
@@ -53,12 +64,12 @@ export const PortfolioProjects = ({
                   </div>
                 </div>
               </a>
-              {index < portfolioProjects.length - 1 && <hr />}
-            </React.Fragment>
-          )
-        )}
-        <Spacer size='m' />
-      </section>
-    </FullWidthRow>
+            </div>
+            {index < portfolioProjects.length - 1 && <hr />}
+          </React.Fragment>
+        )
+      )}
+      <Spacer size='m' />
+    </>
   );
 };

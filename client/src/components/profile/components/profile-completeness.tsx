@@ -17,6 +17,7 @@ interface ProfileCompletenessProps {
   about: string;
   picture: string;
   location: string;
+  isProfilePublic: boolean;
   githubProfile: string;
   linkedin: string;
   twitter: string;
@@ -50,6 +51,7 @@ export const ProfileCompleteness = ({
   about,
   picture,
   location,
+  isProfilePublic,
   githubProfile,
   linkedin,
   twitter,
@@ -105,13 +107,19 @@ export const ProfileCompleteness = ({
       key: 'portfolio',
       translationKey: 'profile.completeness.portfolio',
       isComplete: portfolio.length > 0,
-      weight: 15
+      weight: 10
     },
     {
       key: 'experience',
       translationKey: 'profile.completeness.experience',
       isComplete: experience.length > 0,
       weight: 10
+    },
+    {
+      key: 'privacy',
+      translationKey: 'profile.completeness.privacy',
+      isComplete: isProfilePublic,
+      weight: 5
     }
   ];
 
@@ -134,6 +142,9 @@ export const ProfileCompleteness = ({
   return (
     <FullWidthRow>
       <div className='profile-completeness'>
+        <h2 className='profile-completeness-title'>
+          {t('profile.completeness.heading', { percentage })}
+        </h2>
         <button
           className='profile-completeness-header'
           onClick={toggleExpanded}
@@ -153,9 +164,6 @@ export const ProfileCompleteness = ({
               style={{ width: `${percentage}%` }}
             />
           </div>
-          <span className='profile-completeness-text'>
-            {t('profile.completeness.heading', { percentage })}
-          </span>
         </button>
         {isExpanded && (
           <ul className='profile-completeness-checklist'>
