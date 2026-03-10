@@ -58,6 +58,7 @@ const superblocks = [
   'css-grid',
   'lab-product-landing-page',
   'css-animations',
+  'learn-rag-mcp-fundamentals',
   'introduction-to-bash',
   'introduction-to-sql-and-postgresql',
   'learn-bash-scripting',

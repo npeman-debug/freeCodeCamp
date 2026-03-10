@@ -230,6 +230,7 @@ export const superBlockNames = {
   'css-grid': SuperBlocks.CssGrid,
   'lab-product-landing-page': SuperBlocks.LabProductLandingPage,
   'css-animations': SuperBlocks.CssAnimations,
+  'learn-rag-mcp-fundamentals': SuperBlocks.LearnRAGAndMCPFundamentals,
   'introduction-to-bash': SuperBlocks.IntroductionToBash,
   'introduction-to-sql-and-postgresql':
     SuperBlocks.IntroductionToSQLAndPostgreSQL,

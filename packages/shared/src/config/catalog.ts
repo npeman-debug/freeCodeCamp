@@ -203,6 +203,12 @@ export const catalog: Catalog[] = [
     topic: Topic.ComputerScience
   },
   {
+    superBlock: SuperBlocks.LearnRAGAndMCPFundamentals,
+    level: Levels.Intermediate,
+    hours: 2,
+    topic: Topic.AI
+  },
+  {
     superBlock: SuperBlocks.IntroductionToBash,
     level: Levels.Intermediate,
     hours: 20,
